@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { createWebGLRenderer } from '../lib/createWebGLRenderer.js'
 
 const VERT = `
   varying vec2 vUv;
@@ -73,7 +74,8 @@ export default function Storm3D({ media, selectedSerial, onSelect }) {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    const renderer = createWebGLRenderer({ canvas, alpha: true, antialias: true })
+    if (!renderer) return undefined
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
     const scene = new THREE.Scene()

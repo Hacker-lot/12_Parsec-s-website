@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { createWebGLRenderer } from '../lib/createWebGLRenderer.js'
 
 const PAPER_W = 2.55
 const PAPER_H = 3.3
@@ -147,7 +148,8 @@ export default function Cabinet3D({ projects, selectedId, onSelect }) {
     if (!canvas) return undefined
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    const renderer = createWebGLRenderer({ canvas, alpha: true, antialias: true })
+    if (!renderer) return undefined
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.shadowMap.enabled = true

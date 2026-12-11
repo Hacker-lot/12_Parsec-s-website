@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { createWebGLRenderer } from '../lib/createWebGLRenderer.js'
 
 // Hyperspace starfield — the Kessel Run, drifting toward the camera.
 export default function Starfield() {
@@ -15,7 +16,8 @@ export default function Starfield() {
     const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000)
     camera.position.z = 0
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false })
+    const renderer = createWebGLRenderer({ canvas, alpha: true, antialias: false })
+    if (!renderer) return undefined
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
     const COUNT = 700

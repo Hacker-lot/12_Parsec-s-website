@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { createWebGLRenderer } from '../lib/createWebGLRenderer.js'
 import ScanAction from './ScanAction.jsx'
 
 const HI_SCORE_KEY = 'asteroid-hi-score'
@@ -178,7 +179,8 @@ export default function AboutAsteroidGame({ active, onExit }) {
     const canvas = canvasRef.current
     if (!canvas) return undefined
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    const renderer = createWebGLRenderer({ canvas, alpha: true, antialias: true })
+    if (!renderer) return undefined
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
     renderer.outputColorSpace = THREE.SRGBColorSpace
 

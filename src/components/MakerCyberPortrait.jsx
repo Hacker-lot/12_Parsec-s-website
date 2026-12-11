@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { createWebGLRenderer } from '../lib/createWebGLRenderer.js'
 import { createMakerCyberBust } from '../three/createMakerCyberBust.js'
 
 const clamp = THREE.MathUtils.clamp
@@ -12,7 +13,8 @@ export default function MakerCyberPortrait() {
     if (!canvas) return undefined
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    const renderer = createWebGLRenderer({ canvas, alpha: true, antialias: true })
+    if (!renderer) return undefined
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.setClearColor(0x000000, 0)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
